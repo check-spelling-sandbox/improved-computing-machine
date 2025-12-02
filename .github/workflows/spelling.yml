@@ -100,13 +100,13 @@ jobs:
     steps:
       - name: check-spelling
         id: spelling
-        uses: check-spelling/check-spelling@prerelease
+        uses: check-spelling/check-spelling@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
         with:
           suppress_push_for_open_pull_request: ${{ github.actor != 'dependabot[bot]' && 1 }}
           checkout: true
           check_file_names: 1
           check_commit_messages: commits, title, description
-          spell_check_this: check-spelling/spell-check-this@prerelease
+          spell_check_this: check-spelling/spell-check-this@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
           post_comment: 0
           use_magic_file: 1
           report-timing: 1
@@ -206,10 +206,10 @@ jobs:
     if: (success() || failure()) && needs.spelling.outputs.followup && github.event_name == 'push'
     steps:
       - name: comment
-        uses: check-spelling/check-spelling@prerelease
+        uses: check-spelling/check-spelling@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
         with:
           checkout: true
-          spell_check_this: check-spelling/spell-check-this@prerelease
+          spell_check_this: check-spelling/spell-check-this@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
           task: ${{ needs.spelling.outputs.followup }}
 
   comment-pr:
@@ -224,10 +224,10 @@ jobs:
     if: (success() || failure()) && needs.spelling.outputs.followup && contains(github.event_name, 'pull_request')
     steps:
       - name: comment
-        uses: check-spelling/check-spelling@prerelease
+        uses: check-spelling/check-spelling@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
         with:
           checkout: true
-          spell_check_this: check-spelling/spell-check-this@prerelease
+          spell_check_this: check-spelling/spell-check-this@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
           task: ${{ needs.spelling.outputs.followup }}
           experimental_apply_changes_via_bot: 1
 
@@ -249,7 +249,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: apply spelling updates
-        uses: check-spelling/check-spelling@prerelease
+        uses: check-spelling/check-spelling@cc22de1654cc924fa49e7c28ea9687a78d9b8f78
         with:
           experimental_apply_changes_via_bot: 1
           checkout: true
